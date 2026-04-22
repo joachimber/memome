@@ -4,9 +4,9 @@
 
 Built for the **Four.meme AI Sprint** hackathon, Pieverse's **Purrfect Claw Web3 Skills** bounty.
 
-- Live demo: *TBD — see Deploy section below*
-- Skill: [`skills/memome-breeder/SKILL.md`](./skills/memome-breeder/SKILL.md)
-- Pieverse Skill Store PR: *TBD — linked once opened*
+- **Live demo:** https://memome-blush.vercel.app
+- **Skill:** [`skills/memome-breeder/SKILL.md`](./skills/memome-breeder/SKILL.md)
+- **Pieverse Skill Store PR:** [Pieverse-Eng/purrfect-skills#2](https://github.com/Pieverse-Eng/purrfect-skills/pull/2)
 
 ## What it does
 
