@@ -1,0 +1,31 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# next.js
+.next
+out
+next-env.d.ts
+
+# environment
+.env
+.env.local
+.env*.local
+
+# typescript incremental build cache
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+
+# editors / local tooling
+.claude
+.vscode
+.idea
+.DS_Store
+
+# vercel
+.vercel
+
+# logs
+*.log
+npm-debug.log*

@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;700;900&display=swap');
+
+:root {
+  --grid: 24px;
+  --acid: #b8ff2b;
+  --plasma: #ff2bd6;
+  --cyan: #2bf0ff;
+  --ink: #05050a;
+}
+
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+  background: var(--ink);
+  color: var(--acid);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(184, 255, 43, 0.08) 1px, transparent 0),
+    linear-gradient(to bottom, rgba(5, 5, 10, 1), rgba(5, 5, 10, 1));
+  background-size: var(--grid) var(--grid), 100% 100%;
+}
+
+::selection {
+  background: var(--acid);
+  color: #000;
+}
+
+/* Hard-edge, no-radius reset on common elements */
+button, input, select, textarea {
+  border-radius: 0 !important;
+  font-family: inherit;
+}
+
+/* Scanlines overlay */
+.scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 49;
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+/* Crosshair decorations used on corners */
+.cross-tl, .cross-tr, .cross-bl, .cross-br {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+.cross-tl { top: -1px; left: -1px; border-top: 1px solid currentColor; border-left: 1px solid currentColor; }
+.cross-tr { top: -1px; right: -1px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; }
+.cross-bl { bottom: -1px; left: -1px; border-bottom: 1px solid currentColor; border-left: 1px solid currentColor; }
+.cross-br { bottom: -1px; right: -1px; border-bottom: 1px solid currentColor; border-right: 1px solid currentColor; }
+
+/* Glow text */
+.glow-acid { text-shadow: 0 0 12px rgba(184, 255, 43, 0.55), 0 0 2px rgba(184, 255, 43, 0.9); }
+.glow-plasma { text-shadow: 0 0 12px rgba(255, 43, 214, 0.55), 0 0 2px rgba(255, 43, 214, 0.9); }
+.glow-cyan { text-shadow: 0 0 12px rgba(43, 240, 255, 0.55), 0 0 2px rgba(43, 240, 255, 0.9); }
+
+/* Node glow box */
+.node-glow {
+  box-shadow:
+    0 0 0 1px rgba(184, 255, 43, 0.8),
+    0 0 18px rgba(184, 255, 43, 0.45),
+    inset 0 0 18px rgba(184, 255, 43, 0.12);
+}
+.node-glow-plasma {
+  box-shadow:
+    0 0 0 1px rgba(255, 43, 214, 0.8),
+    0 0 18px rgba(255, 43, 214, 0.45),
+    inset 0 0 18px rgba(255, 43, 214, 0.12);
+}
+.node-glow-cyan {
+  box-shadow:
+    0 0 0 1px rgba(43, 240, 255, 0.8),
+    0 0 18px rgba(43, 240, 255, 0.45),
+    inset 0 0 18px rgba(43, 240, 255, 0.12);
+}
+
+/* Terminal caret */
+.caret::after {
+  content: "▌";
+  margin-left: 2px;
+  animation: caretBlink 1s steps(1) infinite;
+  color: var(--acid);
+}
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+/* Rotating ring */
+.ring-orbit {
+  animation: spin 24s linear infinite;
+}
+
+/* Data tick */
+.tick {
+  display: inline-block;
+  width: 4px;
+  height: 10px;
+  background: currentColor;
+  margin-right: 3px;
+  opacity: 0.35;
+}
+.tick.hot { opacity: 1; }
+
+/* Marquee strip */
+.marquee-wrap { overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; gap: 48px; padding-right: 48px; }
+
+/* Utility for dashed lab frames */
+.lab-frame {
+  border: 1px solid rgba(184, 255, 43, 0.28);
+  background:
+    linear-gradient(rgba(10, 10, 18, 0.7), rgba(10, 10, 18, 0.7)),
+    repeating-linear-gradient(45deg, rgba(184, 255, 43, 0.035) 0 6px, transparent 6px 12px);
+}
+
+/* Helix rotating container */
+.perspective-helix {
+  perspective: 800px;
+  transform-style: preserve-3d;
+}
+
+/* Reticle pulse */
+@keyframes reticlePulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.reticle-pulse { animation: reticlePulse 2s ease-in-out infinite; }
+
+/* hover intent */
+a, button { transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease; }
+
+/* Remove default focus ring then re-apply */
+*:focus { outline: none; }
+.focusable:focus-visible { box-shadow: 0 0 0 1px var(--acid), 0 0 18px rgba(184, 255, 43, 0.5); }
+
+/* Noise texture */
+.noise::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 48;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.8'/></svg>");
+}
+
+/* Type helpers */
+.kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid rgba(184, 255, 43, 0.45);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--acid);
+  background: rgba(184, 255, 43, 0.08);
+}
+
+/* DNA line stroke dash animation */
+.dash-flow { stroke-dasharray: 4 6; animation: dashFlow 3s linear infinite; }
+@keyframes dashFlow { to { stroke-dashoffset: -80; } }
+
+/* Subtle CRT */
+.crt { filter: saturate(1.06) contrast(1.02); }
+
+/* Helix sway — subtle 3D rotation that never flattens */
+@keyframes helixSway {
+  0%,100% { transform: perspective(800px) rotateY(-18deg); }
+  50%     { transform: perspective(800px) rotateY(18deg); }
+}
+.helix-sway { animation: helixSway 6s ease-in-out infinite; transform-origin: center; transform-style: preserve-3d; }
