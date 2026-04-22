@@ -29,7 +29,7 @@ Append to the `providers` array in `vendor-skills-registry.json`:
 {
   "id": "memome",
   "repo": "https://github.com/joachimber/memome.git",
-  "commit": "<INITIAL_COMMIT_HASH>",
+  "commit": "d5eb28086b201b3292ccd7ea982aeb1f8dffa531",
   "notes": "Genetic recombination for four.meme tokens. Takes two parent tokens, extracts a 4-chromosome genome, performs dominance-weighted crossover + bounded mutation, and hands off to fourmeme create-token (TEE-signed) for deploy. BSC only.",
   "skills": [
     {
@@ -41,8 +41,8 @@ Append to the `providers` array in `vendor-skills-registry.json`:
 }
 ```
 
-Replace `<INITIAL_COMMIT_HASH>` with the tagged release hash of memome once
-the repo is pushed to GitHub.
+Commit hash is pinned to `d5eb28086b201b3292ccd7ea982aeb1f8dffa531` — the
+initial commit of `joachimber/memome`.
 
 ## PR title
 
